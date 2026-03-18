@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<title>Carrito | Jelay Cake</title>
+
+<link rel="stylesheet" href="css/estilos.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* CARRITO */
+
+.carrito{
+padding:60px 20px;
+max-width:1000px;
+margin:auto;
+}
+
+.item-carrito{
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:15px;
+}
+
+.item-carrito img{
+width:80px;
+height:80px;
+object-fit:contain;
+}
+
+.info{
+flex:1;
+margin-left:15px;
+}
+
+.eliminar{
+background:#ff4f7d;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.total{
+text-align:right;
+font-size:22px;
+margin-top:20px;
+}
+
+.btn-comprar{
+display:block;
+margin-top:20px;
+background:#25d366;
+color:white;
+padding:15px;
+text-align:center;
+border-radius:10px;
+font-weight:600;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="header">
+<nav class="menu">
+<a href="index.html">Inicio</a>
+<a href="productos.html">Kits</a>
+<a href="nosotros.html">Nosotros</a>
+<a href="carrito.html">Carrito</a>
+</nav>
+</header>
+
+<section class="carrito">
+
+<h1>Tu carrito 🛒</h1>
+
+<div id="carrito-contenedor"></div>
+
+<h2 class="total" id="total"></h2>
+
+<a id="btn-whatsapp" class="btn-comprar" target="_blank">
+Comprar por WhatsApp
+</a>
+
+</section>
+
+<script>
+
+let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+let contenedor = document.getElementById("carrito-contenedor");
+let total = 0;
+
+// MOSTRAR PRODUCTOS
+function renderCarrito(){
+
+contenedor.innerHTML = "";
+total = 0;
+
+carrito.forEach((producto, index) => {
+
+contenedor.innerHTML += `
+<div class="item-carrito">
+
+<img src="${producto.imagen}">
+
+<div class="info">
+<h3>${producto.nombre}</h3>
+<p>$${producto.precio}</p>
+</div>
+
+<button class="eliminar" onclick="eliminarProducto(${index})">X</button>
+
+</div>
+`;
+
+total += producto.precio;
+
+});
+
+document.getElementById("total").innerText = "Total: $" + total;
+
+// LINK WHATSAPP
+let mensaje = "Hola, quiero pedir:%0A";
+
+carrito.forEach(p => {
+mensaje += `- ${p.nombre} ($${p.precio})%0A`;
+});
+
+mensaje += `%0ATotal: $${total}`;
+
+let telefono = "524931048842"; // 🔥 PON TU NUMERO
+
+document.getElementById("btn-whatsapp").href =
+`https://wa.me/${telefono}?text=${mensaje}`;
+
+}
+
+// ELIMINAR PRODUCTO
+function eliminarProducto(index){
+carrito.splice(index,1);
+localStorage.setItem("carrito", JSON.stringify(carrito));
+renderCarrito();
+}
+
+// INICIAR
+renderCarrito();
+
+</script>
+
+<footer>
+<p>📍 Fresnillo, Zacatecas</p>
+<p>© 2026 Jelay Cake</p>
+</footer>
+
+</body>
+</html>
